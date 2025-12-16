@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="DotTabLayout">
+        <attr name="defaultDotSize" format="dimension" />
+        <attr name="selectedDotSize" format="dimension" />
+        <attr name="defaultDotColor" format="color" />
+        <attr name="selectedDotColor" format="color" />
+        <attr name="dotSpacing" format="dimension" />
+        <attr name="dotStyle" format="enum">
+            <enum name="filled" value="0" />
+            <enum name="hollow" value="1" />
+        </attr>
+        <attr name="defaultDotStrokeWidth" format="dimension" />
+    </declare-styleable>
+
+
+    <declare-styleable name="GradientProgressBar">
+        <attr name="gpbProgress" format="float" />
+        <attr name="gpbThickness" format="dimension" />
+        <attr name="gpbBackgroundColor" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="CircularGradientProgressBar">
+        <attr name="cpb_progress" format="float" />
+        <attr name="cpb_strokeWidth" format="dimension" />
+        <attr name="cpb_backgroundColor" format="color" />
+    </declare-styleable>
+</resources>

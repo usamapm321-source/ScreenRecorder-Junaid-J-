@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name">Screen Recorder</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="capture_everything_on_your_screen">Capture everything on your screen</string>
+    <string name="screen_recording">Screen Recording</string>
+    <string name="video_compressor">Video Compressor</string>
+    <string name="compress_your_videos_without_losing_quality">Compress Your Videos Without Losing Quality</string>
+    <string name="video_to_gif">Video to GIF</string>
+    <string name="turn_your_videos_into_fun_shareable_gifs_instantly">Turn Your Videos into Fun, Shareable GIFs Instantly</string>
+    <string name="facecam_recording">Facecam Recording</string>
+    <string name="record_your_screen_with_face_reactions">Record your screen with face reactions</string>
+    <string name="video_editing">Video Editing</string>
+    <string name="refine_your_screen_recordings_instantly">Refine your screen recordings instantly</string>
+    <string name="next">Next</string>
+    <string name="start">Start</string>
+    <string name="app_language">App Language</string>
+    <string name="apply">Apply</string>
+    <string name="search_language">Search language</string>
+    <string name="screen_recorder">Screen Recorder</string>
+    <string name="one_tap_to_record_everything">One Tap to Record Everything</string>
+    <string name="no_results_try_a_different_language">No results, Try a different language!</string>
+    <string name="home">Home</string>
+    <string name="videos">Videos</string>
+    <string name="setting">Setting</string>
+    <string name="photos">Photos</string>
+    <string name="storage_details">Storage Details</string>
+    <string name="remaining">Remaining</string>
+    <string name="used">Used</string>
+    <string name="of_used">%1$s of %2$s Used</string>
+
+</resources>

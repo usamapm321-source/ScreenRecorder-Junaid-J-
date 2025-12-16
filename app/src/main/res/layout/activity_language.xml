@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_blue"
+    android:layoutDirection="ltr"
+    tools:context=".Activities.Language.LanguageActivity">
+
+    <TextView
+        android:id="@+id/h1"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_25sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:fontFamily="@font/sofia_bold"
+        android:gravity="left"
+        android:includeFontPadding="false"
+        android:text="@string/app_language"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_14ssp"
+        app:layout_constraintEnd_toStartOf="@id/applyButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/applyButton"
+        android:layout_width="@dimen/_75sdp"
+        android:layout_height="@dimen/_27sdp"
+        android:layout_marginEnd="@dimen/_15sdp"
+        android:background="@drawable/orange_button_background_language"
+        android:ellipsize="end"
+        android:fontFamily="@font/nunito_sans_bold_700"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:text="@string/apply"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_13ssp"
+        app:layout_constraintBottom_toBottomOf="@id/h1"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/h1" />
+
+    <androidx.appcompat.widget.AppCompatEditText
+        android:id="@+id/languageSearchEditText"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginHorizontal="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_25sdp"
+        android:background="@drawable/edit_text_background"
+        android:drawablePadding="@dimen/_10sdp"
+        android:fontFamily="@font/nunito_sans_regular_400"
+        android:hint="@string/search_language"
+        android:imeOptions="actionDone"
+        android:paddingLeft="@dimen/_15sdp"
+        android:paddingRight="@dimen/_15sdp"
+        android:textColor="@color/white"
+        android:textColorHint="#ACACAB"
+        android:textCursorDrawable="@drawable/custom_cursor"
+        android:textSize="@dimen/_12ssp"
+        app:layout_constraintTop_toBottomOf="@id/h1" />
+
+    <TextView
+        android:id="@+id/languageNotFoundText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_20sdp"
+        android:fontFamily="@font/nunito_sans_regular_400"
+        android:gravity="center"
+        android:text="@string/no_results_try_a_different_language"
+        android:textAlignment="center"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_12ssp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/languageSearchEditText" />
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/languageRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginHorizontal="@dimen/_15sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_5sdp"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/languageSearchEditText" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

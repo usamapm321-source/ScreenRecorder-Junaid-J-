@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/app_blue"
+    tools:context=".Fragments.Onbaording.ScreenRecordingFragment">
+
+    <ImageView
+        android:id="@+id/imageViewOb"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:src="@drawable/facecam_recording_background"
+        app:layout_constraintBottom_toTopOf="@id/textLayout"
+        app:layout_constraintTop_toTopOf="parent" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/textLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/_15sdp"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/_10sdp"
+            android:ellipsize="end"
+            android:fontFamily="@font/sofia_bold"
+            android:gravity="left"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:text="@string/facecam_recording"
+            android:textColor="@color/app_orange_text"
+            android:textSize="@dimen/_25ssp"
+            app:layout_constraintBottom_toTopOf="@id/cautionText" />
+
+
+        <TextView
+            android:id="@+id/cautionText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/sofia_regular"
+            android:gravity="left"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:layout_marginEnd="@dimen/_50sdp"
+            android:text="@string/record_your_screen_with_face_reactions"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_14ssp"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>

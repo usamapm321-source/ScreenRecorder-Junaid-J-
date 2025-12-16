@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="app_blue">#203A5F</color>
+    <color name="app_blue_card">#213D65</color>
+    <color name="app_orange_text">#FF8E00</color>
+
+    <color name="bottom_navigation_unselected_color">#80FFFFFF</color>
+    <color name="bottom_navigation_selected_color">#FFB400</color>
+</resources>

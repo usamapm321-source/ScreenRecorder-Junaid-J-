@@ -1,0 +1,39 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.ScreenRecorder" parent="Theme.MaterialComponents.Light.NoActionBar">
+    </style>
+
+    <style name="Theme.ScreenRecorder" parent="Base.Theme.ScreenRecorder" />
+
+    <style name="RoundImageViewShape">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="CustomBottomSheetDialog" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <!-- Use this shape for the bottom sheet -->
+        <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.Custom.BottomSheet</item>
+
+        <!-- Ensure Material background uses the shape -->
+        <item name="bottomSheetStyle">@style/Widget.Custom.BottomSheet</item>
+    </style>
+
+
+    <style name="Widget.Custom.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@color/app_blue_card</item>
+        <item name="shapeAppearance">@style/ShapeAppearance.Custom.BottomSheet</item>
+    </style>
+
+    <style name="ShapeAppearance.Custom.BottomSheet" parent="ShapeAppearance.MaterialComponents.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopLeft">16dp</item>
+        <item name="cornerSizeTopRight">16dp</item>
+    </style>
+
+    <style name="themeAD">
+        <item name="android:background">@color/black</item>
+        <item name="android:windowBackground">@color/black</item>
+        <item name="android:windowExitAnimation">@null</item>
+        <item name="android:windowEnterAnimation">@null</item>
+    </style>
+</resources>
