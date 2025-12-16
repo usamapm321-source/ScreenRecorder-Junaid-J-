@@ -8,7 +8,6 @@
     <uses-permission
         android:name="android.permission.WRITE_EXTERNAL_STORAGE"
         android:maxSdkVersion="28" />
-
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
 
     <application
@@ -24,6 +23,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ScreenRecorder"
         android:usesCleartextTraffic="true">
+        <activity
+            android:name=".Activities.SavedRecording.SavedRecordingsActivity"
+            android:exported="false" />
         <activity
             android:name=".Activities.Splash.SplashActivity"
             android:exported="true">
@@ -48,8 +50,6 @@
             android:enabled="true"
             android:exported="true"
             android:foregroundServiceType="mediaProjection" />
-
-
     </application>
 
 </manifest>

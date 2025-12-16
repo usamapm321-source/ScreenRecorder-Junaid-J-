@@ -9,19 +9,19 @@
 
     <!-- Action Button 1 - Stop -->
     <FrameLayout
-        android:id="@+id/fabStop"
+        android:id="@+id/fabCam"
         android:layout_width="@dimen/_30sdp"
         android:layout_height="@dimen/_30sdp"
         android:layout_gravity="center"
+        android:layout_marginEnd="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
         android:background="@drawable/face_camera"
         android:clickable="true"
         android:elevation="8dp"
-        android:layout_marginEnd="@dimen/_10sdp"
-        app:layout_constraintEnd_toEndOf="@id/fabPause"
-        app:layout_constraintBottom_toBottomOf="@id/fabMain"
-        android:layout_marginBottom="@dimen/_10sdp"
         android:focusable="true"
-        android:visibility="invisible"/>
+        android:visibility="invisible"
+        app:layout_constraintBottom_toBottomOf="@id/fabMain"
+        app:layout_constraintEnd_toEndOf="@id/fabPause" />
 
     <!-- Action Button 2 - Pause -->
     <FrameLayout
@@ -29,44 +29,44 @@
         android:layout_width="@dimen/_30sdp"
         android:layout_height="@dimen/_30sdp"
         android:layout_gravity="center"
+        android:layout_marginEnd="@dimen/_5sdp"
         android:background="@drawable/pause_button_final"
         android:clickable="true"
         android:elevation="8dp"
-        android:layout_marginEnd="@dimen/_5sdp"
-        app:layout_constraintTop_toBottomOf="@id/fabClose"
+        android:focusable="true"
+        android:visibility="invisible"
         app:layout_constraintBottom_toTopOf="@id/fabMain"
         app:layout_constraintEnd_toStartOf="@id/fabMain"
-        android:focusable="true"
-        android:visibility="invisible"/>
+        app:layout_constraintTop_toBottomOf="@id/fabStop" />
 
     <!-- Action Button 3 - Close -->
     <FrameLayout
-        android:id="@+id/fabClose"
+        android:id="@+id/fabStop"
         android:layout_width="@dimen/_30sdp"
         android:layout_height="@dimen/_30sdp"
-        app:layout_constraintStart_toStartOf="@id/fabMain"
-        app:layout_constraintEnd_toEndOf="@id/fabMain"
-        app:layout_constraintBottom_toTopOf="@id/fabMain"
         android:layout_marginBottom="@dimen/_20sdp"
         android:background="@drawable/stop_icon_final"
         android:clickable="true"
         android:elevation="8dp"
         android:focusable="true"
-        android:visibility="invisible"/>
+        android:visibility="invisible"
+        app:layout_constraintBottom_toTopOf="@id/fabMain"
+        app:layout_constraintEnd_toEndOf="@id/fabMain"
+        app:layout_constraintStart_toStartOf="@id/fabMain" />
 
     <!-- Main Timer Button -->
     <FrameLayout
         android:id="@+id/fabMain"
-        android:layout_width="@dimen/_80sdp"
-        android:layout_height="@dimen/_80sdp"
-        android:layout_marginBottom="@dimen/_10sdp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_width="@dimen/_60sdp"
+        android:layout_height="@dimen/_60sdp"
         android:layout_marginEnd="@dimen/_20sdp"
+        android:layout_marginBottom="@dimen/_10sdp"
         android:background="@drawable/circle_button_main"
         android:clickable="true"
         android:elevation="10dp"
-        android:focusable="true">
+        android:focusable="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
 
         <TextView
             android:id="@+id/timerText"

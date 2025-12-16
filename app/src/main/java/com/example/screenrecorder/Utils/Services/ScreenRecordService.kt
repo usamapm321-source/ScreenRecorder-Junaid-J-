@@ -25,6 +25,7 @@ import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.core.app.NotificationCompat
 import com.example.screenrecorder.R
+import com.example.screenrecorder.databinding.FloatingTimerLayoutBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -85,6 +86,9 @@ class ScreenRecordService : Service() {
         const val EXTRA_RESOLUTION = "resolution"
         const val ACTION_STOP = "ACTION_STOP_RECORDING"
     }
+
+    private var floatingBinding: FloatingTimerLayoutBinding? = null
+
 
     private val mediaProjectionCallback = object : MediaProjection.Callback() {
         override fun onStop() {
@@ -181,72 +185,67 @@ class ScreenRecordService : Service() {
         Log.d(TAG, "Showing floating timer overlay")
 
         try {
-            val inflater = LayoutInflater.from(this)
-            floatingView = inflater.inflate(R.layout.floating_timer_layout, null)
+            floatingBinding = FloatingTimerLayoutBinding.inflate(LayoutInflater.from(this))
+            floatingView = floatingBinding!!.root
 
             val params = WindowManager.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT,
                 WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
-                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
+                WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or
+                        WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS,
                 PixelFormat.TRANSLUCENT
             ).apply {
-                gravity = Gravity.BOTTOM or Gravity.END
+                gravity = Gravity.TOP or Gravity.START
+                x = 20   // horizontal
+                y = 800  // vertical
             }
 
             windowManager?.addView(floatingView, params)
-            Log.d(TAG, "Floating view added to window")
 
-            setupFabMenu(floatingView!!)
+            setupFabMenu()
             startTimer()
 
-            val fabMain = floatingView!!.findViewById<View>(R.id.fabMain)
-            makeViewDraggable(fabMain, params)
+            makeViewDraggable(floatingBinding!!.fabMain, params)
 
         } catch (e: Exception) {
-            Log.e(TAG, "Error showing floating timer: ${e.message}", e)
+            Log.e(TAG, "Error showing floating timer", e)
         }
     }
 
-    private fun setupFabMenu(floatingView: View) {
-        val fabMain = floatingView.findViewById<FrameLayout>(R.id.fabMain)
-        val fabStop = floatingView.findViewById<FrameLayout>(R.id.fabStop)
-        val fabPause = floatingView.findViewById<FrameLayout>(R.id.fabPause)
-        val fabClose = floatingView.findViewById<FrameLayout>(R.id.fabClose)
-        timerTextView = floatingView.findViewById(R.id.timerText)
 
-        // Disable touch interception for main FAB to allow dragging
-        fabMain.setOnClickListener {
+    private fun setupFabMenu() {
+        val binding = floatingBinding ?: return
+
+        timerTextView = binding.timerText
+
+        binding.fabMain.setOnClickListener {
             Log.d(TAG, "Main FAB clicked, menu open: $isMenuOpen")
             if (isMenuOpen) {
-                closeMenu(fabStop, fabPause, fabClose)
+                closeMenu(binding.fabStop, binding.fabPause, binding.fabCam)
             } else {
-                openMenu(fabStop, fabPause, fabClose)
+                openMenu(binding.fabStop, binding.fabPause, binding.fabCam)
             }
             isMenuOpen = !isMenuOpen
         }
 
-        fabStop.setOnClickListener {
-            Log.d(TAG, "Stop button clicked")
+        binding.fabStop.setOnClickListener {
             stopRecording()
-            closeMenu(fabStop, fabPause, fabClose)
+            closeMenu(binding.fabStop, binding.fabPause, binding.fabCam)
             isMenuOpen = false
         }
 
-        fabPause.setOnClickListener {
-            Log.d(TAG, "Pause button clicked")
-            // TODO: Implement pause functionality
-            closeMenu(fabStop, fabPause, fabClose)
+        binding.fabPause.setOnClickListener {
+            closeMenu(binding.fabStop, binding.fabPause, binding.fabCam)
             isMenuOpen = false
         }
 
-        fabClose.setOnClickListener {
-            Log.d(TAG, "Close button clicked")
-            hideFloatingTimer()
-            closeMenu(fabStop, fabPause, fabClose)
+        binding.fabCam.setOnClickListener {
+            closeMenu(binding.fabStop, binding.fabPause, binding.fabCam)
             isMenuOpen = false
         }
     }
+
 
     private fun openMenu(vararg views: View) {
         Log.d(TAG, "Opening menu")
@@ -502,7 +501,6 @@ class ScreenRecordService : Service() {
 
         if (!isRecording) {
             Log.d(TAG, "Not currently recording, skipping stop")
-            hideFloatingTimer()
             stopSelf()
             return
         }
